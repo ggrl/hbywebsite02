@@ -9,3 +9,4 @@
 # Dependencies and runtime data
 node_modules/
 data/
+backups/

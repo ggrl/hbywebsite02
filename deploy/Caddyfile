@@ -1,0 +1,13 @@
+# Replace example.de with the real domain. Caddy gets the HTTPS certificate itself.
+www.example.de {
+	redir https://example.de{uri} permanent
+}
+
+example.de {
+	encode zstd gzip
+	# Uploads are limited to 15 MB in the app; this leaves room for the form fields.
+	request_body {
+		max_size 20MB
+	}
+	reverse_proxy 127.0.0.1:3000
+}

@@ -1,0 +1,22 @@
+[Unit]
+Description=Haarstyle by Yasemin website
+After=network.target
+
+[Service]
+Type=simple
+User=haarstyle
+Group=haarstyle
+WorkingDirectory=/opt/haarstyle
+EnvironmentFile=/etc/haarstyle.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+
+# The app only needs to write its data folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/haarstyle
+
+[Install]
+WantedBy=multi-user.target
