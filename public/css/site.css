@@ -424,7 +424,7 @@ a {
   background: var(--blush);
 }
 .section-head {
-  max-width: 40rem;
+  max-width: 48rem;
   margin-bottom: 3rem;
 }
 .eyebrow {
@@ -454,6 +454,7 @@ a {
 .news {
   display: grid;
   gap: 2rem;
+  max-width: 60rem;
 }
 .news-item {
   display: grid;
@@ -510,11 +511,12 @@ a {
 }
 @media (min-width: 64em) {
   .team {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
 }
 .member-photo {
   position: relative;
+  max-width: 18rem;
   overflow: hidden;
   aspect-ratio: 4 / 5;
   margin-bottom: 1.25rem;
@@ -774,6 +776,8 @@ address {
   vertical-align: top;
 }
 .hours td {
+  white-space: nowrap;
+  padding-left: 1rem;
   text-align: right;
   color: var(--muted);
 }

@@ -4,6 +4,7 @@ import { FILE_PATTERN, WIDTHS } from '../images.js';
 import { PRICE_ORDER } from '../sections.js';
 import { site } from '../site.js';
 import { structuredData } from '../seo.js';
+import { photoCredits } from '../../seed/credits.js';
 
 const dateFormat = new Intl.DateTimeFormat('de-DE', {
   day: 'numeric',
@@ -62,9 +63,17 @@ export function publicRoutes(db, uploadsDir) {
     });
   });
 
-  router.get('/impressum', (req, res) =>
-    res.render('public/legal', { page: 'impressum', title: 'Impressum', path: '/impressum' }),
-  );
+  router.get('/impressum', (req, res) => {
+    const hasSeedPhotos = db
+      .prepare('SELECT 1 FROM gallery WHERE is_seed = 1 UNION SELECT 1 FROM news WHERE is_seed = 1 AND image IS NOT NULL')
+      .get();
+    res.render('public/legal', {
+      page: 'impressum',
+      title: 'Impressum',
+      path: '/impressum',
+      photoCredits: hasSeedPhotos ? photoCredits : [],
+    });
+  });
   router.get('/datenschutz', (req, res) =>
     res.render('public/legal', { page: 'datenschutz', title: 'Datenschutzerklärung', path: '/datenschutz' }),
   );

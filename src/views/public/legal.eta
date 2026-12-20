@@ -21,6 +21,14 @@
   <p>Berufsbezeichnung: Friseurmeisterin [Platzhalter]<br>Zuständige Kammer: [Handwerkskammer, Platzhalter]</p>
   <h2>Verbraucherstreitbeilegung</h2>
   <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. [Platzhalter]</p>
+  <% if (it.photoCredits.length) { %>
+  <h2>Bildnachweise der Beispielfotos</h2>
+  <ul class="credits">
+    <% for (const [author, license, licenseUrl, source] of it.photoCredits) { %>
+    <li><a class="link" href="<%= source %>" rel="noopener">Foto</a>: <%= author %>, Wikimedia Commons, <a class="link" href="<%= licenseUrl %>" rel="noopener"><%= license %></a>, verkleinert und umgewandelt</li>
+    <% } %>
+  </ul>
+  <% } %>
   <% } else { %>
   <h1>Datenschutzerklärung</h1>
   <p class="placeholder-note">Platzhalter: Dieser Text wird durch die endgültige Datenschutzerklärung ersetzt.</p>
