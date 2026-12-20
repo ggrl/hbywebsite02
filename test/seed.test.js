@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
-import { start } from './helpers.js';
+import { start, client } from './helpers.js';
 import { loadSeed, removeSeed } from '../scripts/seed.js';
 
 const { base, db, dataDir } = await start();
@@ -34,4 +34,16 @@ test('remove deletes only seed content and its files', async () => {
   assert.equal(count('prices'), 1);
   assert.equal(readdirSync(uploads).length, 0);
   assert.doesNotMatch(await impressum(), /Bildnachweise/);
+});
+
+test('an edited seed entry counts as real content and survives removal', async () => {
+  await loadSeed(db, uploads);
+  const member = db.prepare('SELECT id FROM team WHERE is_seed = 1').get();
+  const c = client(base);
+  await c.login();
+  const f = new FormData();
+  for (const [k, v] of Object.entries({ name: 'Echte Inhaberin', role: 'Inhaberin', bio: 'Echt.' })) f.set(k, v);
+  await c.postForm(`/admin/team/${member.id}`, f, { tokenFrom: `/admin/team/${member.id}` });
+  await removeSeed(db, uploads);
+  assert.equal(db.prepare('SELECT name FROM team').get()?.name, 'Echte Inhaberin');
 });

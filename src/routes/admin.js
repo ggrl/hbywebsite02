@@ -76,17 +76,21 @@ function crud(router, db, uploadsDir, key, spec) {
     res.status(status).render('admin/form', view({ item, error, categories: categories() }));
   }
 
-  // Reads and checks the text fields. Returns [values, error].
+  // Reads and checks the text fields. Returns [values, first error]. All values are kept
+  // so the form can be shown again with everything the user typed.
   function readFields(body) {
     const values = {};
+    let error = null;
     for (const f of spec.fields) {
-      const v = typeof body[f.name] === 'string' ? body[f.name].trim() : '';
-      if (f.required && !v) return [values, `Bitte füllen Sie das Feld „${f.label}“ aus.`];
-      if (v.length > f.max) return [values, `„${f.label}“ ist zu lang (höchstens ${f.max} Zeichen).`];
-      if (f.type === 'date' && v && !isDate(v)) return [values, 'Bitte geben Sie ein gültiges Datum ein.'];
+      // Browsers send line breaks as CRLF but count them as one character for maxlength.
+      const v = typeof body[f.name] === 'string' ? body[f.name].replace(/\r\n/g, '\n').trim() : '';
       values[f.name] = v;
+      if (error) continue;
+      if (f.required && !v) error = `Bitte füllen Sie das Feld „${f.label}“ aus.`;
+      else if (v.length > f.max) error = `„${f.label}“ ist zu lang (höchstens ${f.max} Zeichen).`;
+      else if (f.type === 'date' && v && !isDate(v)) error = 'Bitte geben Sie ein gültiges Datum ein.';
     }
-    return [values, null];
+    return [values, error];
   }
 
   router.get(base, (req, res) => {
@@ -146,7 +150,8 @@ function crud(router, db, uploadsDir, key, spec) {
     }
     const cols = Object.keys(values);
     db.prepare(
-      `UPDATE ${spec.table} SET ${cols.map((c) => `${c} = @${c}`).join(', ')} WHERE id = @id`,
+      // An edited entry is real content, so removing the mock data must not delete it.
+      `UPDATE ${spec.table} SET ${cols.map((c) => `${c} = @${c}`).join(', ')}, is_seed = 0 WHERE id = @id`,
     ).run({ ...values, id: item.id });
     if ('image' in values && oldImage) deleteImage(db, uploadsDir, oldImage);
     req.session.flash = `Änderungen wurden gespeichert.`;

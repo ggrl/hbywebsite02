@@ -1,4 +1,4 @@
-// Creates backups/hby-backup-YYYYMMDD-HHMM.tar.gz with the database and all images.
+// Creates backups/hby-backup-YYYYMMDD-HHMMSS.tar.gz with the database and all images.
 //   npm run backup
 // BACKUP_DIR changes the target folder.
 import Database from 'better-sqlite3';
@@ -11,7 +11,7 @@ export async function createBackup(dataDir, outDir) {
   mkdirSync(outDir, { recursive: true });
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
-  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
   const file = path.join(outDir, `hby-backup-${stamp}.tar.gz`);
   const work = mkdtempSync(path.join(outDir, '.tmp-'));
   try {

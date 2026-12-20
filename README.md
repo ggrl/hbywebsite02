@@ -90,7 +90,7 @@ cd /opt/haarstyle && sudo git pull && sudo npm ci --omit=dev && sudo systemctl r
 Everything that changes is in the data folder: the database and the images.
 
 ```sh
-npm run backup   # creates backups/hby-backup-YYYYMMDD-HHMM.tar.gz
+npm run backup   # creates backups/hby-backup-YYYYMMDD-HHMMSS.tar.gz
 ```
 
 The database copy is made with SQLite's online backup, so the site can keep running.
@@ -102,12 +102,19 @@ On the server, a daily backup with cron (as the app user):
 
 Copy the archives to a second place (another machine or storage), and delete old ones
 from time to time. A backup on the same server does not help if the server is lost.
+Keep backups private: they contain the password hash and the open logins.
+
+Remove the mock content before the owner starts entering real content. Entries that were
+edited in the CMS count as real and are kept by `npm run seed -- --remove`, but untouched
+mock entries are deleted.
 
 Restore:
 
 ```sh
 sudo systemctl stop haarstyle
-sudo -u haarstyle tar -xzf hby-backup-YYYYMMDD-HHMM.tar.gz -C /var/lib/haarstyle
+# Old write-ahead files would be replayed onto the restored database.
+sudo rm -f /var/lib/haarstyle/app.db-wal /var/lib/haarstyle/app.db-shm
+sudo -u haarstyle tar -xzf hby-backup-YYYYMMDD-HHMMSS.tar.gz -C /var/lib/haarstyle
 sudo systemctl start haarstyle
 ```
 

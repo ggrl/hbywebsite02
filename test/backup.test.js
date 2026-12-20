@@ -14,7 +14,7 @@ test('backup archive contains a readable database copy and the uploads', async (
   db.prepare("INSERT INTO prices (category, name, price) VALUES ('Damen', 'Schnitt', '40 €')").run();
   const outDir = mkdtempSync(path.join(tmpdir(), 'hby-backup-'));
   const file = await createBackup(dataDir, outDir);
-  assert.match(path.basename(file), /^hby-backup-\d{8}-\d{4}\.tar\.gz$/);
+  assert.match(path.basename(file), /^hby-backup-\d{8}-\d{6}\.tar\.gz$/);
 
   const listing = execFileSync('tar', ['-tzf', file], { encoding: 'utf8' });
   assert.match(listing, /^app\.db$/m);

@@ -172,3 +172,33 @@ test('deleting a gallery photo removes its files', async () => {
   await c.post(`/admin/gallery/${id}/loeschen`, {}, { tokenFrom: `/admin/gallery/${id}/loeschen` });
   assert.equal(existsSync(path.join(uploads, `${image}-480.webp`)), false);
 });
+
+test('line breaks count once, as the browser counts them for maxlength', async () => {
+  const bio = Array(8).fill('x'.repeat(49)).join('\r\n'); // 399 characters with LF, 406 with CRLF
+  const res = await c.postForm('/admin/team', form({ name: 'Zoe', role: 'Friseurin', bio }), { tokenFrom: '/admin/team/neu' });
+  assert.equal(res.status, 302);
+  assert.equal(db.prepare("SELECT bio FROM team WHERE name = 'Zoe'").get().bio.length, 399);
+});
+
+test('a validation error keeps every typed field', async () => {
+  const res = await c.postForm(
+    '/admin/news',
+    form({ title: '   ', date: '2026-12-01', body: 'Mein langer Text' }),
+    { tokenFrom: '/admin/news/neu' },
+  );
+  assert.equal(res.status, 422);
+  const html = await res.text();
+  assert.match(html, /Mein langer Text/);
+  assert.match(html, /value="2026-12-01"/);
+});
+
+test('an image over the pixel limit gets its own message', async () => {
+  const huge = await sharp({ create: { width: 7800, height: 7800, channels: 3, background: '#fff' } }).png().toBuffer();
+  const res = await c.postForm(
+    '/admin/gallery',
+    form({ alt: '' }, { data: huge, type: 'image/png', name: 'huge.png' }),
+    { tokenFrom: '/admin/gallery/neu' },
+  );
+  assert.equal(res.status, 422);
+  assert.match(await res.text(), /Megapixel/);
+});

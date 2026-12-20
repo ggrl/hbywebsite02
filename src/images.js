@@ -40,7 +40,12 @@ export async function saveImage(db, uploadsDir, buffer) {
   let meta;
   try {
     meta = await sharp(buffer, SHARP_OPTS).metadata();
-  } catch {
+  } catch (err) {
+    if (/pixel limit/i.test(err.message)) {
+      throw new ImageError(
+        'Das Bild hat zu viele Pixel (höchstens 60 Megapixel). Bitte verkleinern Sie es oder wählen Sie ein Foto in normaler Auflösung.',
+      );
+    }
     throw new ImageError('Die Datei ist kein gültiges Bild. Erlaubt sind JPG, PNG und WebP.');
   }
   if (!FORMATS.has(meta.format)) {
