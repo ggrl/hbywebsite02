@@ -115,8 +115,10 @@ h2 {
   border-radius: 8px;
   background: #fff;
   color: var(--bordeaux);
-  font: 600 1.05rem/1.2 inherit;
   font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
 }
