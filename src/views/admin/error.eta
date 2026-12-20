@@ -1,0 +1,6 @@
+<% layout('/admin/layout', { ...it, pageTitle: 'Fehler' }) %>
+<section class="card narrow">
+  <h1>Das hat nicht geklappt</h1>
+  <p><%= it.message %></p>
+  <p><a class="btn btn-primary" href="/admin">Zur Übersicht</a></p>
+</section>

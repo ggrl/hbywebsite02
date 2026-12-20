@@ -101,6 +101,9 @@ Except for the logos, fill the website with realistic, fictional German mock dat
 - Images: download freely licensed photos (e.g. Unsplash/Pexels) into the project and list their sources and licenses in a CREDITS file. Never hotlink external images. If downloading is not possible, create tasteful generated placeholders instead.
 - Provide the mock data as a seed script, so it can be loaded and removed with a single command (documented in the README), leaving an empty CMS for real content.
 
+## Verify command
+`npm run verify` (runs the full test suite with `node --test`).
+
 ## Tools & verification
 Available: Node.js, npm, git, a browser via Chrome integration, Lighthouse (npx lighthouse).
 - Commit to git after each completed milestone.

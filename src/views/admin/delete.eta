@@ -1,0 +1,14 @@
+<% layout('/admin/layout', { ...it, pageTitle: it.spec.noun + ' löschen' }) %>
+<section class="card narrow">
+  <h1><%= it.spec.noun %> wirklich löschen?</h1>
+  <% if (it.item.image) { %>
+  <img class="preview" src="<%= it.src(it.item.image, 480) %>" alt="">
+  <% } %>
+  <p class="confirm-name"><strong><%= it.item[it.spec.listTitle] || 'Ohne Beschreibung' %></strong></p>
+  <p>Das kann nicht rückgängig gemacht werden.</p>
+  <form method="post" action="/admin/<%= it.key %>/<%= it.item.id %>/loeschen" class="form-actions">
+    <input type="hidden" name="_csrf" value="<%= it.csrf %>">
+    <button class="btn btn-danger btn-big" type="submit">Ja, endgültig löschen</button>
+    <a class="btn" href="/admin/<%= it.key %>">Nein, abbrechen</a>
+  </form>
+</section>

@@ -1,0 +1,181 @@
+<% layout('/public/layout', it) %>
+<%
+  const img = (id, { sizes, cls = '', alt = '', w, h, eager = false } = {}) =>
+    `<img class="${cls}" src="${it.src(id)}" srcset="${it.srcset(id)}" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const heroImages = it.gallery.slice(0, 2);
+%>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-title">
+        <span class="hero-logo" role="img" aria-label="<%= it.site.name %>"></span>
+      </h1>
+      <p class="hero-claim">Schnitt, Farbe und Pflege mit Zeit für Sie.</p>
+      <p class="hero-lead">Ihr Friseursalon in <%= it.site.address.city %>: persönliche Beratung, sorgfältiges Handwerk und eine Atmosphäre, in der Sie sich wohlfühlen.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:<%= it.site.phone.tel %>">Termin vereinbaren</a>
+        <% if (it.priceGroups.length) { %><a class="btn btn-ghost" href="#preise">Preise ansehen</a><% } %>
+      </div>
+    </div>
+    <% if (heroImages.length) { %>
+    <div class="hero-media hero-media-<%= heroImages.length %>" aria-hidden="true">
+      <% heroImages.forEach((g, i) => { %>
+        <%~ img(g.image, { sizes: i === 0 ? '(min-width: 64em) 30vw, 70vw' : '(min-width: 64em) 18vw, 40vw', cls: 'hero-img hero-img-' + (i + 1), w: g.img.width, h: g.img.height, eager: i === 0 }) %>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<% if (it.news.length) { %>
+<section class="section" id="aktuelles" aria-labelledby="aktuelles-titel">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Aktuelles</p>
+      <h2 id="aktuelles-titel">Neues aus dem Salon</h2>
+    </header>
+    <div class="news">
+      <% for (const n of it.news) { %>
+      <article class="news-item reveal<%= n.img ? ' has-image' : '' %>">
+        <% if (n.img) { %>
+        <%~ img(n.image, { sizes: '(min-width: 48em) 40vw, 100vw', cls: 'news-img', w: n.img.width, h: n.img.height }) %>
+        <% } %>
+        <div class="news-body">
+          <time class="news-date" datetime="<%= n.date %>"><%= it.formatDate(n.date) %></time>
+          <h3><%= n.title %></h3>
+          <% for (const p of it.paragraphs(n.body)) { %>
+          <p><%= p %></p>
+          <% } %>
+        </div>
+      </article>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (it.team.length) { %>
+<section class="section section-tint" id="team" aria-labelledby="team-titel">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Team</p>
+      <h2 id="team-titel">Die Menschen hinter Ihrem Look</h2>
+    </header>
+    <ul class="team">
+      <% for (const m of it.team) { %>
+      <li class="member reveal">
+        <div class="member-photo">
+          <% if (m.img) { %>
+          <%~ img(m.image, { sizes: '(min-width: 64em) 22vw, (min-width: 36em) 45vw, 90vw', w: m.img.width, h: m.img.height, alt: 'Porträt von ' + it.e(m.name) }) %>
+          <% } else { %>
+          <span class="member-initial" aria-hidden="true"><%= m.name.charAt(0) %></span>
+          <% } %>
+        </div>
+        <h3 class="member-name"><%= m.name %></h3>
+        <p class="member-role"><%= m.role %></p>
+        <p class="member-bio"><%= m.bio %></p>
+      </li>
+      <% } %>
+    </ul>
+  </div>
+</section>
+<% } %>
+
+<% if (it.priceGroups.length) { %>
+<section class="section" id="preise" aria-labelledby="preise-titel">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Preise</p>
+      <h2 id="preise-titel">Unsere Leistungen</h2>
+    </header>
+    <div class="prices">
+      <% for (const g of it.priceGroups) { %>
+      <section class="price-group reveal" aria-label="<%= g.name %>">
+        <h3><%= g.name %></h3>
+        <dl>
+          <% for (const p of g.items) { %>
+          <div class="price-row">
+            <dt><%= p.name %></dt>
+            <dd><%= p.price %></dd>
+          </div>
+          <% } %>
+        </dl>
+      </section>
+      <% } %>
+    </div>
+    <p class="price-note">Alle Preise inklusive Mehrwertsteuer. Der genaue Preis richtet sich nach Haarlänge und Aufwand. Wir beraten Sie gern vorab.</p>
+  </div>
+</section>
+<% } %>
+
+<% if (it.gallery.length) { %>
+<section class="section section-dark" id="galerie" aria-labelledby="galerie-titel">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Galerie</p>
+      <h2 id="galerie-titel">Einblicke in unsere Arbeit</h2>
+    </header>
+    <ul class="gallery">
+      <% it.gallery.forEach((g, i) => { %>
+      <li class="reveal">
+        <a class="gallery-link" href="<%= it.src(g.image, 1600) %>" data-index="<%= i %>"
+           data-alt="<%= g.alt %>" data-srcset="<%= it.srcset(g.image) %>">
+          <%~ img(g.image, { sizes: '(min-width: 64em) 24vw, (min-width: 36em) 32vw, 48vw', w: g.img.width, h: g.img.height, alt: it.e(g.alt) }) %>
+          <span class="visually-hidden">Bild vergrößern</span>
+        </a>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+  <dialog class="lightbox" aria-label="Bildansicht">
+    <img class="lightbox-img" alt="">
+    <p class="lightbox-caption" aria-live="polite"></p>
+    <button class="lightbox-btn lightbox-close" type="button" aria-label="Schließen">&times;</button>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Vorheriges Bild">&lsaquo;</button>
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Nächstes Bild">&rsaquo;</button>
+  </dialog>
+</section>
+<% } %>
+
+<section class="section" id="kontakt" aria-labelledby="kontakt-titel">
+  <div class="container contact">
+    <div class="contact-intro">
+      <p class="eyebrow">Kontakt</p>
+      <h2 id="kontakt-titel">Wir freuen uns auf Sie</h2>
+      <p>Termine vereinbaren Sie am einfachsten telefonisch. Wir nehmen uns Zeit für Ihre Wünsche.</p>
+      <a class="btn btn-primary" href="tel:<%= it.site.phone.tel %>">Jetzt anrufen</a>
+    </div>
+    <div class="contact-card reveal">
+      <h3>Adresse</h3>
+      <address>
+        <%= it.site.name %><br>
+        <%= it.site.address.street %><br>
+        <%= it.site.address.zip %> <%= it.site.address.city %>
+      </address>
+      <p><a class="link" href="<%= it.site.mapsUrl %>" rel="noopener" target="_blank">In Google Maps öffnen<span class="visually-hidden"> (öffnet in neuem Fenster)</span></a></p>
+      <h3>Telefon</h3>
+      <p><a class="link" href="tel:<%= it.site.phone.tel %>"><%= it.site.phone.display %></a></p>
+      <h3>Social Media</h3>
+      <p class="social">
+        <a href="<%= it.site.social.instagram %>" rel="noopener" target="_blank" aria-label="Instagram (öffnet in neuem Fenster)">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.7-.8 1.3-.1.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.1 3.3c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.7.6 1.3.8.4.1 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.7.8-1.3.1-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.7-.6-1.3-.8-.4-.1-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.2-8.2a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg>
+        </a>
+        <a href="<%= it.site.social.facebook %>" rel="noopener" target="_blank" aria-label="Facebook (öffnet in neuem Fenster)">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+        </a>
+      </p>
+    </div>
+    <div class="contact-card reveal">
+      <h3>Öffnungszeiten</h3>
+      <table class="hours">
+        <caption class="visually-hidden">Öffnungszeiten</caption>
+        <tbody>
+          <% for (const h of it.site.hours) { %>
+          <tr><th scope="row"><%= h.days %></th><td><%= h.time %></td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

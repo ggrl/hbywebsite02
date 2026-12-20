@@ -1,0 +1,12 @@
+<% layout('/admin/layout', { ...it, pageTitle: 'Anmelden' }) %>
+<section class="card narrow">
+  <h1>Anmelden</h1>
+  <p>Bitte geben Sie Ihr Passwort ein, um die Website zu bearbeiten.</p>
+  <% if (it.error) { %><p class="error" role="alert"><%= it.error %></p><% } %>
+  <form method="post" action="/admin/login" class="form">
+    <input type="hidden" name="_csrf" value="<%= it.csrf %>">
+    <label for="password">Passwort</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+    <button class="btn btn-primary" type="submit">Anmelden</button>
+  </form>
+</section>

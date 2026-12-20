@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= it.title ? it.title + ' | ' + it.site.name : it.site.name + ' | Friseur in ' + it.site.address.city %></title>
+  <meta name="description" content="<%= it.description || it.site.description %>">
+  <link rel="canonical" href="<%= it.site.url %><%= it.path || '/' %>">
+  <% if (it.noindex) { %><meta name="robots" content="noindex"><% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="<%= it.site.name %>">
+  <meta property="og:title" content="<%= it.title || it.site.name %>">
+  <meta property="og:description" content="<%= it.description || it.site.description %>">
+  <meta property="og:url" content="<%= it.site.url %><%= it.path || '/' %>">
+  <% if (it.ogImage) { %><meta property="og:image" content="<%= it.ogImage %>"><% } %>
+  <meta name="theme-color" content="#571127">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=<%= it.v %>">
+  <script src="/js/site.js?v=<%= it.v %>" defer></script>
+  <% if (it.jsonLd) { %><script type="application/ld+json"><%~ it.jsonLd %></script><% } %>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="/#top" aria-label="<%= it.site.name %>, zum Seitenanfang">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text" aria-hidden="true"></span>
+      </a>
+      <button class="menu-button" type="button" popovertarget="menu" aria-label="Menü öffnen">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" class="nav" popover aria-label="Hauptmenü">
+        <button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Menü schließen">&times;</button>
+        <ul>
+          <% for (const [id, label] of it.navItems || []) { %>
+          <li><a href="/#<%= id %>"><%= label %></a></li>
+          <% } %>
+        </ul>
+        <a class="btn btn-primary nav-call" href="tel:<%= it.site.phone.tel %>">Termin: <%= it.site.phone.display %></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <%~ it.body %>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo" aria-hidden="true"></span>
+      <p class="footer-name"><%= it.site.name %></p>
+      <p><%= it.site.address.street %>, <%= it.site.address.zip %> <%= it.site.address.city %></p>
+      <nav aria-label="Rechtliches">
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutzerklärung</a>
+      </nav>
+      <p class="footer-copy">&copy; <%= new Date().getFullYear() %> <%= it.site.name %></p>
+    </div>
+  </footer>
+</body>
+</html>

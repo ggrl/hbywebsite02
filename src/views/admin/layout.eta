@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= it.pageTitle || 'Verwaltung' %> | <%= it.site.name %></title>
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/admin.css?v=<%= it.v %>">
+</head>
+<body>
+  <header class="bar">
+    <a class="bar-home" href="/admin">
+      <img src="/brand/logo.svg" alt="" width="36" height="36">
+      <span>Verwaltung</span>
+    </a>
+    <% if (it.loggedIn) { %>
+    <nav class="bar-actions" aria-label="Konto">
+      <a class="link" href="/" target="_blank" rel="noopener">Website ansehen</a>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= it.csrf %>">
+        <button class="btn btn-quiet" type="submit">Abmelden</button>
+      </form>
+    </nav>
+    <% } %>
+  </header>
+  <main class="main" id="inhalt">
+    <% if (it.flash) { %><p class="flash" role="status"><%= it.flash %></p><% } %>
+    <%~ it.body %>
+  </main>
+</body>
+</html>
