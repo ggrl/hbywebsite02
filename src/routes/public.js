@@ -22,7 +22,7 @@ export const helpers = {
   formatDate: (iso) => dateFormat.format(new Date(iso + 'T00:00:00Z')),
   paragraphs: (text) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
   srcset: (id) => WIDTHS.map((w) => `/media/${id}-${w}.webp ${w}w`).join(', '),
-  src: (id, width = 960) => `/media/${id}-${width}.webp`,
+  src: (id, width = 1080) => `/media/${id}-${width}.webp`,
 };
 
 export function publicRoutes(db, uploadsDir) {

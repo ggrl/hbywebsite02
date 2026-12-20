@@ -74,14 +74,14 @@ test('uploaded images are resized WebP without metadata', async () => {
     { tokenFrom: '/admin/gallery/neu' },
   );
   const { image } = db.prepare('SELECT image FROM gallery').get();
-  for (const w of [480, 960, 1600]) {
+  for (const w of [480, 720, 1080, 1600]) {
     const file = path.join(uploads, `${image}-${w}.webp`);
     const meta = await sharp(file).metadata();
     assert.equal(meta.format, 'webp');
     assert.equal(meta.width, w);
     assert.equal(meta.exif, undefined);
   }
-  const res = await fetch(`${base}/media/${image}-960.webp`);
+  const res = await fetch(`${base}/media/${image}-1080.webp`);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('content-type'), 'image/webp');
   assert.match(res.headers.get('cache-control'), /immutable/);

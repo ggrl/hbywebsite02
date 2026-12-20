@@ -17,7 +17,7 @@ test('seed loads mock content with processed images', async () => {
   assert.ok(count('gallery') >= 8 && count('gallery') <= 12);
   const categories = db.prepare('SELECT COUNT(DISTINCT category) AS n FROM prices').get().n;
   assert.ok(categories >= 3 && categories <= 4);
-  assert.equal(readdirSync(uploads).length, count('images') * 3);
+  assert.equal(readdirSync(uploads).length, count('images') * 4);
   assert.match(await impressum(), /Bildnachweise/);
 });
 

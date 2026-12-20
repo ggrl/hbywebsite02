@@ -4,12 +4,12 @@ import { randomBytes } from 'node:crypto';
 import { rmSync } from 'node:fs';
 import path from 'node:path';
 
-export const WIDTHS = [480, 960, 1600];
+export const WIDTHS = [480, 720, 1080, 1600];
 export const MAX_BYTES = 15 * 1024 * 1024;
 const FORMATS = new Set(['jpeg', 'png', 'webp']);
 // Lower than sharp's default so one huge image cannot exhaust a small VPS's memory.
 const SHARP_OPTS = { limitInputPixels: 60_000_000 };
-export const FILE_PATTERN = /^[a-f0-9]{32}-(480|960|1600)\.webp$/;
+export const FILE_PATTERN = /^[a-f0-9]{32}-(480|720|1080|1600)\.webp$/;
 
 export class ImageError extends Error {}
 
