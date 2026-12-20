@@ -23,7 +23,9 @@ deploy files, README). Next work comes from the user's feedback.
 ## Unfinished / next step
 - User must replace placeholders: `src/site.js` (contact, hours, social links),
   `src/views/public/legal.eta` (Impressum, Datenschutz), `deploy/Caddyfile` domain.
-- Branch `build/website` is merged; it can be deleted. No git remote exists; nothing pushed.
+- Branch `build/website` is merged; it can be deleted. Remote `origin` is
+  github.com/ggrl/hbywebsite02; local `main` is ahead of `origin/main` and not pushed
+  (pushing is the user's decision).
 
 ## Known issues & surprises
 - Chrome window cannot go below 500px; use the headless DevTools script approach for 375px.
