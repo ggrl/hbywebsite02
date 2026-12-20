@@ -1,0 +1,43 @@
+<% layout('/public/layout', it) %>
+<article class="legal container">
+  <% if (it.page === 'impressum') { %>
+  <h1>Impressum</h1>
+  <p class="placeholder-note">Platzhalter: Dieser Text wird durch das endgültige Impressum ersetzt.</p>
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    <%= it.site.name %><br>
+    Inhaberin: [Vorname Nachname]<br>
+    <%= it.site.address.street %><br>
+    <%= it.site.address.zip %> <%= it.site.address.city %>
+  </p>
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: <a class="link" href="tel:<%= it.site.phone.tel %>"><%= it.site.phone.display %></a><br>
+    E-Mail: <%= it.site.email %>
+  </p>
+  <h2>Umsatzsteuer-ID</h2>
+  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [Platzhalter]</p>
+  <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+  <p>Berufsbezeichnung: Friseurmeisterin [Platzhalter]<br>Zuständige Kammer: [Handwerkskammer, Platzhalter]</p>
+  <h2>Verbraucherstreitbeilegung</h2>
+  <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. [Platzhalter]</p>
+  <% } else { %>
+  <h1>Datenschutzerklärung</h1>
+  <p class="placeholder-note">Platzhalter: Dieser Text wird durch die endgültige Datenschutzerklärung ersetzt.</p>
+  <h2>1. Verantwortliche Stelle</h2>
+  <p>
+    <%= it.site.name %>, Inhaberin: [Vorname Nachname]<br>
+    <%= it.site.address.street %>, <%= it.site.address.zip %> <%= it.site.address.city %><br>
+    E-Mail: <%= it.site.email %>
+  </p>
+  <h2>2. Aufruf der Website</h2>
+  <p>[Platzhalter] Beim Aufruf dieser Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs (Server-Logfiles).</p>
+  <h2>3. Cookies, Analyse und Einbindungen</h2>
+  <p>[Platzhalter] Diese Website setzt für Besucherinnen und Besucher keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge und bindet keine Inhalte von Drittanbietern ein. Schriftarten werden von unserem eigenen Server geladen.</p>
+  <h2>4. Links zu Google Maps, Instagram und Facebook</h2>
+  <p>[Platzhalter] Erst wenn Sie einen dieser Links anklicken, verlassen Sie unsere Website. Dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+  <h2>5. Ihre Rechte</h2>
+  <p>[Platzhalter] Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit und Beschwerde bei einer Aufsichtsbehörde.</p>
+  <% } %>
+  <p><a class="link" href="/">&larr; Zurück zur Startseite</a></p>
+</article>

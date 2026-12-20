@@ -1,0 +1,54 @@
+<% const isNew = !it.item.id %>
+<% layout('/admin/layout', { ...it, pageTitle: isNew ? it.spec.newLabel : it.spec.noun + ' bearbeiten' }) %>
+<p><a class="link" href="/admin/<%= it.key %>">&larr; Zurück zu <%= it.spec.title %></a></p>
+<h1><%= isNew ? it.spec.newLabel : it.spec.noun + ' bearbeiten' %></h1>
+<% if (it.error) { %><p class="error" role="alert"><%= it.error %></p><% } %>
+
+<form class="form card" method="post" enctype="multipart/form-data"
+      action="/admin/<%= it.key %><%= isNew ? '' : '/' + it.item.id %>">
+  <input type="hidden" name="_csrf" value="<%= it.csrf %>">
+
+  <% if (it.spec.image) { %>
+  <div class="field">
+    <label for="image"><%= it.spec.image.label %></label>
+    <% if (it.item.image) { %>
+    <img class="preview" src="<%= it.src(it.item.image, 480) %>" alt="Aktuelles Bild">
+    <% } %>
+    <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"
+           <%= it.spec.image.required && !it.item.image ? 'required' : '' %>>
+    <p class="hint">
+      <%= it.item.image ? 'Wählen Sie ein neues Bild, um das aktuelle zu ersetzen.' : '' %>
+      JPG, PNG oder WebP, höchstens 15 MB. Das Bild wird automatisch verkleinert.
+    </p>
+    <% if (it.item.image && !it.spec.image.required) { %>
+    <label class="check"><input type="checkbox" name="remove_image" value="1"> Bild entfernen</label>
+    <% } %>
+  </div>
+  <% } %>
+
+  <% for (const f of it.spec.fields) { %>
+  <div class="field">
+    <label for="<%= f.name %>"><%= f.label %></label>
+    <% const value = it.item[f.name] ?? '' %>
+    <% if (f.type === 'textarea') { %>
+    <textarea id="<%= f.name %>" name="<%= f.name %>" rows="8" maxlength="<%= f.max %>"
+              <%= f.required ? 'required' : '' %>><%= value %></textarea>
+    <% } else if (f.type === 'category') { %>
+    <input id="<%= f.name %>" name="<%= f.name %>" type="text" list="<%= f.name %>-liste"
+           value="<%= value %>" maxlength="<%= f.max %>" autocomplete="off" <%= f.required ? 'required' : '' %>>
+    <datalist id="<%= f.name %>-liste">
+      <% for (const c of it.categories) { %><option value="<%= c %>"><% } %>
+    </datalist>
+    <% } else { %>
+    <input id="<%= f.name %>" name="<%= f.name %>" type="<%= f.type %>" value="<%= value %>"
+           maxlength="<%= f.max %>" <%= f.required ? 'required' : '' %>>
+    <% } %>
+    <% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>
+  </div>
+  <% } %>
+
+  <div class="form-actions">
+    <button class="btn btn-primary btn-big" type="submit">Speichern</button>
+    <a class="btn" href="/admin/<%= it.key %>">Abbrechen</a>
+  </div>
+</form>

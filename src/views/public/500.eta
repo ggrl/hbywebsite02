@@ -1,0 +1,6 @@
+<% layout('/public/layout', { ...it, title: 'Fehler', noindex: true }) %>
+<article class="legal container">
+  <h1>Da ist etwas schiefgegangen</h1>
+  <p>Bitte versuchen Sie es in einigen Minuten noch einmal.</p>
+  <p><a class="btn btn-primary" href="/">Zur Startseite</a></p>
+</article>

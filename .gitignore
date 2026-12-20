@@ -5,3 +5,7 @@
 .env
 .env.*
 !.env.example
+
+# Dependencies and runtime data
+node_modules/
+data/

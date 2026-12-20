@@ -1,0 +1,57 @@
+<% layout('/admin/layout', { ...it, pageTitle: it.spec.title }) %>
+<p><a class="link" href="/admin">&larr; Zur Übersicht</a></p>
+<h1><%= it.spec.title %></h1>
+<p class="intro"><%= it.spec.intro %></p>
+<p><a class="btn btn-primary btn-big" href="/admin/<%= it.key %>/neu">+ <%= it.spec.newLabel %></a></p>
+
+<% if (it.items.length === 0) { %>
+<p class="empty">Hier gibt es noch keine Einträge.</p>
+<% } %>
+
+<%
+  const sub = (item) =>
+    it.key === 'news' ? it.formatDate(item.date)
+    : it.key === 'team' ? item.role
+    : it.key === 'prices' ? item.price
+    : '';
+  let lastCategory = null;
+  let open = false;
+%>
+<% it.items.forEach((item, i) => { %>
+  <% if (it.key === 'prices' && item.category !== lastCategory) { %>
+    <% if (open) { %></ul><% } %>
+    <h2 class="group-title"><%= item.category %></h2>
+    <% lastCategory = item.category; open = false; %>
+  <% } %>
+  <% if (!open) { open = true; %><ul class="items"><% } %>
+  <li class="item" id="eintrag-<%= item.id %>">
+    <% if (it.spec.image) { %>
+      <% if (item.image) { %>
+      <img class="thumb" src="<%= it.src(item.image, 480) %>" alt="" width="96" height="96" loading="lazy">
+      <% } else { %>
+      <span class="thumb thumb-empty" aria-hidden="true"></span>
+      <% } %>
+    <% } %>
+    <div class="item-text">
+      <strong><%= item[it.spec.listTitle] || 'Ohne Beschreibung' %></strong>
+      <% if (sub(item)) { %><span><%= sub(item) %></span><% } %>
+    </div>
+    <div class="item-actions">
+      <% if (it.spec.ordered) { %>
+      <form method="post" action="/admin/<%= it.key %>/<%= item.id %>/verschieben">
+        <input type="hidden" name="_csrf" value="<%= it.csrf %>">
+        <input type="hidden" name="richtung" value="hoch">
+        <button class="btn btn-quiet" type="submit" <%= i === 0 ? 'disabled' : '' %>>&uarr; Nach oben</button>
+      </form>
+      <form method="post" action="/admin/<%= it.key %>/<%= item.id %>/verschieben">
+        <input type="hidden" name="_csrf" value="<%= it.csrf %>">
+        <input type="hidden" name="richtung" value="runter">
+        <button class="btn btn-quiet" type="submit" <%= i === it.items.length - 1 ? 'disabled' : '' %>>&darr; Nach unten</button>
+      </form>
+      <% } %>
+      <a class="btn" href="/admin/<%= it.key %>/<%= item.id %>">Bearbeiten</a>
+      <a class="btn btn-danger" href="/admin/<%= it.key %>/<%= item.id %>/loeschen">Löschen</a>
+    </div>
+  </li>
+<% }) %>
+<% if (open) { %></ul><% } %>

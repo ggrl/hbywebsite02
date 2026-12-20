@@ -1,0 +1,6 @@
+<% layout('/public/layout', { ...it, title: 'Seite nicht gefunden', noindex: true }) %>
+<article class="legal container">
+  <h1>Diese Seite gibt es nicht</h1>
+  <p>Vielleicht hat sich die Adresse geändert. Auf der Startseite finden Sie alles über unseren Salon.</p>
+  <p><a class="btn btn-primary" href="/">Zur Startseite</a></p>
+</article>
